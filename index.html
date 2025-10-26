@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portafolio — Kevin Eduardo Osuna Dominguez</title>
+  <meta name="description" content="Portafolio profesional — Desarrollador Web. Incluye proyectos, habilidades y contacto." />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+  /* Tema oscuro */
+  body { background-color: #0f172a; color: #e2e8f0; }
+  .glass { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(6px); }
+  .card { background-color: #1e293b; }
+  a, .text-sky-400 { color: #38bdf8; }
+
+  /* Permitir seleccionar imágenes */
+  img { user-select: auto !important; -webkit-user-drag: auto !important; }
+
+  img.selectable:hover {
+    cursor: pointer;
+    filter: brightness(1.1);
+    transition: all 0.2s ease-in-out;
+  }
+
+  /* Modal para ampliar foto */
+  #photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  #photo-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 3px solid #38bdf8;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+    animation: zoomIn 0.3s ease;
+  }
+
+  .boton-descarga {
+    display: inline-block;
+    background: rgb(15, 169, 169);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  @keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  </style>
+</head>
+<body class="text-slate-100">
+
+  <!-- ENCABEZADO MÓVIL -->
+  <header class="lg:hidden bg-slate-800 shadow sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Botón para abrir el menú -->
+        <button id="mobile-open" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Foto + nombre -->
+        <div class="flex items-center gap-3">
+          <img src="imagenes/yo.jpg" alt="Foto de Kevin Osuna" class="w-16 h-16 rounded-full object-cover border border-sky-500 selectable" />
+          <div>
+            <p class="text-sm font-semibold" data-text="nombre">Kevin Eduardo Osuna Dominguez</p>
+            <p class="text-xs text-slate-400" data-text="rol">Desarrollador Web</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones: Contacto + Idioma -->
+      <div class="flex gap-2">
+        <a href="#contacto" class="text-sm bg-sky-600 text-white px-3 py-1 rounded-md" data-text="contactar">Contactar</a>
+        <button id="lang-toggle" class="text-sm bg-sky-700 text-white px-3 py-1 rounded-md">
+          🇪🇸 Español
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="hidden lg:flex fixed left-6 top-6 bottom-6 w-72 flex-col rounded-2xl shadow-xl p-6 glass z-30">
+    <div class="flex items-center gap-4">
+      <img src="imagenes/yo.jpg" alt="Foto de Kevin Eduardo Osuna Dominguez" class="w-28 h-28 rounded-full object-cover border border-sky-500 selectable mb-4 md:mb-0" />
+      <div>
+        <h1 class="text-lg font-semibold text-sky-400" data-text="nombre">Kevin Eduardo Osuna Dominguez</h1>
+        <p class="text-sm text-slate-300" data-text="rol">Desarrollador Web • Front-end</p>
+      </div>
+    </div>
+
+    <nav class="mt-6 flex-1">
+      <ul class="space-y-1">
+        <li><a href="#sobre-mi" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_sobre_mi">Sobre mí</a></li>
+        <li><a href="#proyectos" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_proyectos">Proyectos</a></li>
+        <li><a href="#habilidades" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_habilidades">Habilidades técnicas</a></li>
+        <li><a href="#habilidades-blandas" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_blandas">Habilidades blandas</a></li>
+        <li><a href="#idiomas" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_idiomas">Idiomas</a></li>
+        <li><a href="#certificaciones" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_certificaciones">Certificaciones</a></li>
+        <li><a href="#contacto" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-700 text-slate-200" data-text="menu_contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="mt-4 flex items-center justify-between text-sm">
+      <div class="flex gap-3">
+        <a href="https://github.com/tu-usuario" target="_blank" class="hover:text-sky-400">GitHub</a>
+        <a href="https://linkedin.com/in/tu-perfil" target="_blank" class="hover:text-sky-400">LinkedIn</a>
+      </div>
+      <!-- Botón de idioma (versión escritorio) -->
+      <button id="lang-toggle-desktop" class="text-xs bg-sky-700 text-white px-2 py-1 rounded-md">
+        🇪🇸 Español
+      </button>
+    </div>
+  </aside>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="lg:ml-96 p-6 lg:p-10">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- SOBRE MI -->
+      <section id="sobre-mi" class="card rounded-2xl shadow-md p-6 mb-8">
+        <div class="md:flex md:items-center md:gap-6">
+          <img src="imagenes/yo.jpg" alt="Foto de Kevin Eduardo Osuna Dominguez" class="w-28 h-28 rounded-full object-cover border border-sky-500 selectable mb-4 md:mb-0" />
+
+          <div>
+            <h2 class="text-2xl font-bold text-sky-400" data-text="nombre">Kevin Eduardo Osuna Dominguez</h2>
+            <p class="text-slate-300 mt-1" data-text="rol">Desarrollador Web • Front-end</p>
+            <p class="mt-4 text-slate-200" data-text="sobre_mi_texto">
+              Apasionado por crear interfaces accesibles, rápidas y centradas en la experiencia del usuario. 
+              Busco oportunidades para crecer profesionalmente y aportar soluciones innovadoras.
+            </p>
+            <div class="mt-4 flex gap-3">
+              <a href="#proyectos" class="inline-block px-4 py-2 rounded-md bg-sky-600 text-white" data-text="ver_proyectos">Ver proyectos</a>
+              <a href="/CV.pdf" class="inline-block px-4 py-2 rounded-md border border-sky-600 text-sky-400" data-text="descargar_CV">Descargar CV</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section id="proyectos" class="mb-8">
+        <h3 class="text-xl font-semibold text-sky-400 mb-4" data-text="proyectos_titulo">Proyectos principales</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Proyecto 1 -->
+          <article class="card rounded-xl p-5 shadow hover:shadow-lg transition">
+            <h4 class="font-semibold text-sky-400" data-text="proyecto1_titulo">Mejorar la infraestructura de red UPSIN</h4>
+            <p class="text-sm text-slate-300 mt-2" data-text="proyecto1_desc">
+              Optimizar los servicios de comunicación y conectividad dentro del campus universitario de la Universidad Politécnica de Sinaloa (UPSIN).
+            </p>
+            <iframe src="Documento-Proyecto-Equipo4_5-2.pdf" frameborder="0" class="w-full h-64 rounded-md border border-slate-700 mt-3" title="Proyecto UPSIN"></iframe>
+            <a href="Documento-Proyecto-Equipo4_5-2.pdf" download class="boton-descarga mt-3" data-text="descargar_pdf">Descargar PDF</a>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="card rounded-xl p-5 shadow hover:shadow-lg transition">
+            <h4 class="font-semibold text-sky-400" data-text="proyecto2_titulo">MOVIBUSS</h4>
+            <p class="text-sm text-slate-300 mt-2" data-text="proyecto2_desc">
+              Su propósito es llevar un conteo de usuarios en tiempo real, eliminando la dependencia de boletos físicos y de procesos manuales de control.
+            </p>
+            <iframe src="MOVIBUSS (1).pdf" frameborder="0" class="w-full h-64 rounded-md border border-slate-700 mt-3" title="Proyecto MOVIBUSS"></iframe>
+            <a href="MOVIBUSS (1).pdf" download class="boton-descarga mt-3" data-text="descargar_pdf">Descargar PDF</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- HABILIDADES TÉCNICAS -->
+      <section id="habilidades" class="mb-8 card rounded-2xl p-6 shadow-md">
+        <h3 class="text-xl font-semibold text-sky-400 mb-4" data-text="habilidades_titulo">Habilidades técnicas</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <h4 class="font-medium" data-text="lenguajes_titulo">Lenguajes</h4>
+            <ul class="mt-2 text-sm space-y-1 text-slate-300">
+              <li>HTML5</li>
+              <li>JAVA</li>
+              <li>C</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-medium" data-text="frameworks_titulo">Frameworks / UI</h4>
+            <ul class="mt-2 text-sm space-y-1 text-slate-300">
+              <li>React</li>
+              <li>Vue</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-medium" data-text="bd_titulo">Bases de datos / Herramientas</h4>
+            <ul class="mt-2 text-sm space-y-1 text-slate-300">
+              <li>MySQL / PostgreSQL</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- HABILIDADES BLANDAS -->
+      <section id="habilidades-blandas" class="mb-8 card rounded-2xl p-6 shadow-md">
+        <h3 class="text-xl font-semibold text-sky-400 mb-4" data-text="blandas_titulo">Habilidades blandas</h3>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm text-slate-300">
+          <li data-text="blandas1">Comunicación efectiva</li>
+          <li data-text="blandas2">Trabajo en equipo</li>
+          <li data-text="blandas3">Gestión del tiempo</li>
+          <li data-text="blandas4">Adaptabilidad</li>
+          <li data-text="blandas5">Empatía</li>
+          <li data-text="blandas6">Creatividad</li>
+        </ul>
+      </section>
+
+      <!-- IDIOMAS -->
+      <section id="idiomas" class="mb-8 card rounded-2xl p-6 shadow-md">
+        <h3 class="text-xl font-semibold text-sky-400 mb-4" data-text="idiomas_titulo">Idiomas</h3>
+        <ul class="text-sm text-slate-300 space-y-1">
+          <li><strong data-text="idioma_es">Español:</strong> <span data-text="nivel_es">Nativo</span></li>
+          <li><strong data-text="idioma_en">Inglés:</strong> <span data-text="nivel_en">Nivel A2</span></li>
+        </ul>
+      </section>
+
+      <!-- CERTIFICACIONES -->
+      <section id="certificaciones" class="mb-8">
+        <h3 class="text-xl font-semibold text-sky-400 mb-4" data-text="certificaciones_titulo">Certificaciones</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <figure class="card p-3 rounded-lg shadow">
+            <img src="imagenes/cisco.png" alt="Certificación Cisco en redes" class="h-28 w-full object-contain rounded-md selectable" />
+            <figcaption class="text-xs text-slate-400 mt-2 text-center" data-text="cert1">Certificación Cisco</figcaption>
+          </figure>
+          <figure class="card p-3 rounded-lg shadow">
+            <img src="imagenes/oracle.png" alt="Certificación Oracle en bases de datos" class="h-28 w-full object-contain rounded-md selectable" />
+            <figcaption class="text-xs text-slate-400 mt-2 text-center" data-text="cert2">Certificación Oracle</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="mb-12 card rounded-2xl p-6 shadow-md">
+        <h3 class="text-xl font-semibold text-sky-400 mb-4" data-text="contacto_titulo">Contacto</h3>
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4" action="mailto:eduar45dryent@gmail.com" method="post">
+          <label class="flex flex-col text-sm">
+            <span data-text="form_nombre">Nombre</span>
+            <input name="nombre" required class="mt-2 p-2 rounded-md bg-slate-800 border border-slate-600 focus:ring-2 focus:ring-sky-500" />
+          </label>
+          <label class="flex flex-col text-sm">
+            <span data-text="form_email">Email</span>
+            <input type="email" name="email" required class="mt-2 p-2 rounded-md bg-slate-800 border border-slate-600 focus:ring-2 focus:ring-sky-500" />
+          </label>
+          <label class="md:col-span-2 flex flex-col text-sm">
+            <span data-text="form_mensaje">Mensaje</span>
+            <textarea name="mensaje" rows="5" required class="mt-2 p-2 rounded-md bg-slate-800 border border-slate-600 focus:ring-2 focus:ring-sky-500"></textarea>
+          </label>
+          <div class="md:col-span-2 flex items-center gap-3">
+            <button type="submit" class="bg-sky-600 text-white px-4 py-2 rounded-md hover:bg-sky-700" data-text="enviar_btn">Enviar</button>
+            <p class="text-xs text-slate-400" data-text="contacto_alt">O escríbeme: 
+              <a href="mailto:eduar45dryent@gmail.com" class="text-sky-400">eduar45dryent@gmail.com</a>
+            </p>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+  <!-- FOOTER -->
+  <footer class="text-center py-6 border-t border-slate-700 mt-12 text-sm text-slate-400">
+    <p>© <span id="year"></span> Kevin Eduardo Osuna Dominguez. <span data-text="footer_text">Todos los derechos reservados.</span></p>
+  </footer>
+
+  <!-- SCRIPT DE CAMBIO DE IDIOMA -->
+  <script>
+    // --- Actualiza el año automáticamente ---
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // --- Elementos de idioma ---
+    const btnMobile = document.getElementById("lang-toggle");
+    const btnDesktop = document.getElementById("lang-toggle-desktop");
+    let currentLang = "es"; // Idioma inicial
+
+    // --- Diccionario bilingüe ---
+    const texts = {
+      es: {
+        menu_sobre_mi: "Sobre mí",
+        menu_proyectos: "Proyectos",
+        menu_habilidades: "Habilidades técnicas",
+        menu_blandas: "Habilidades blandas",
+        menu_idiomas: "Idiomas",
+        menu_certificaciones: "Certificaciones",
+        menu_contacto: "Contacto",
+        sobre_titulo: "Sobre mí",
+        sobre_texto: "Soy un desarrollador web apasionado por el diseño limpio, la funcionalidad y el detalle. Busco crear experiencias digitales intuitivas que conecten con las personas.",
+        proyectos_titulo: "Proyectos destacados",
+        hab_titulo: "Habilidades técnicas",
+        blandas_titulo: "Habilidades blandas",
+        blandas1: "Comunicación efectiva",
+        blandas2: "Trabajo en equipo",
+        blandas3: "Gestión del tiempo",
+        blandas4: "Adaptabilidad",
+        blandas5: "Empatía",
+        blandas6: "Creatividad",
+        idiomas_titulo: "Idiomas",
+        idioma_es: "Español",
+        idioma_en: "Inglés",
+        nivel_es: "Nativo",
+        nivel_en: "Nivel A2",
+        certificaciones_titulo: "Certificaciones",
+        cert1: "Certificación Cisco",
+        cert2: "Certificación Oracle",
+        contacto_titulo: "Contacto",
+        form_nombre: "Nombre",
+        form_email: "Correo electrónico",
+        form_mensaje: "Mensaje",
+        enviar_btn: "Enviar",
+        contacto_alt: "O escríbeme:",
+        footer_text: "Todos los derechos reservados."
+      },
+      en: {
+        menu_sobre_mi: "About Me",
+        menu_proyectos: "Projects",
+        menu_habilidades: "Technical Skills",
+        menu_blandas: "Soft Skills",
+        menu_idiomas: "Languages",
+        menu_certificaciones: "Certifications",
+        menu_contacto: "Contact",
+        sobre_titulo: "About Me",
+        sobre_texto: "I'm a web developer passionate about clean design, functionality, and detail. I aim to create intuitive digital experiences that connect with people.",
+        proyectos_titulo: "Featured Projects",
+        hab_titulo: "Technical Skills",
+        blandas_titulo: "Soft Skills",
+        blandas1: "Effective Communication",
+        blandas2: "Teamwork",
+        blandas3: "Time Management",
+        blandas4: "Adaptability",
+        blandas5: "Empathy",
+        blandas6: "Creativity",
+        idiomas_titulo: "Languages",
+        idioma_es: "Spanish",
+        idioma_en: "English",
+        nivel_es: "Native",
+        nivel_en: "A2 Level",
+        certificaciones_titulo: "Certifications",
+        cert1: "Cisco Certification",
+        cert2: "Oracle Certification",
+        contacto_titulo: "Contact",
+        form_nombre: "Name",
+        form_email: "Email",
+        form_mensaje: "Message",
+        enviar_btn: "Send",
+        contacto_alt: "Or write me at:",
+        footer_text: "All rights reserved."
+      }
+    };
+
+    // --- Función para traducir ---
+    function cambiarIdioma(lang) {
+      document.querySelectorAll("[data-text]").forEach(el => {
+        const key = el.getAttribute("data-text");
+        if (texts[lang][key]) el.textContent = texts[lang][key];
+      });
+      currentLang = lang;
+      btnMobile.textContent = lang === "es" ? "🇪🇸 Español" : "🇬🇧 English";
+      btnDesktop.textContent = lang === "es" ? "🇪🇸 Español" : "🇬🇧 English";
+    }
+
+    // --- Eventos de cambio de idioma sincronizados ---
+    btnMobile.addEventListener("click", () => cambiarIdioma(currentLang === "es" ? "en" : "es"));
+    btnDesktop.addEventListener("click", () => cambiarIdioma(currentLang === "es" ? "en" : "es"));
+  </script>
+
+</body>
+</html>
+
